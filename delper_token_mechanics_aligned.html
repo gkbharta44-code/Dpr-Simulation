@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Delper (DPR) Token Mechanics: Aligned to Group Executive Summary</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --text: #1d232b;
+    --muted: #5b6573;
+    --accent: #1f6feb;
+    --warn: #b76e00;
+    --border: #e1e5eb;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1216;
+      --surface: #171c22;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --accent: #6aa8ff;
+      --warn: #f0b04a;
+      --border: #2a313b;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1216;
+    --surface: #171c22;
+    --text: #e6e9ee;
+    --muted: #9aa4b2;
+    --accent: #6aa8ff;
+    --warn: #f0b04a;
+    --border: #2a313b;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; margin: 0 0 .25rem; }
+  .subtitle { color: var(--muted); margin: 0 0 2rem; }
+  h2 {
+    font-size: 1.25rem;
+    margin: 2.25rem 0 .75rem;
+    padding-bottom: .4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 1.05rem; margin: 1.25rem 0 .5rem; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: .9rem;
+  }
+  .card h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+  .card p { margin: 0; }
+  .note {
+    border-left: 4px solid var(--warn);
+    padding: .75rem 1rem;
+    background: var(--surface);
+    border-radius: 6px;
+    margin: 1rem 0;
+    color: var(--muted);
+  }
+  ul { padding-left: 1.2rem; margin: .5rem 0; }
+  li { margin-bottom: .5rem; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; margin: 1rem 0; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .9rem; }
+  .stat .value { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+  .stat .label { font-size: .85rem; color: var(--muted); }
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; margin: 1rem 0; }
+  .pillar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .pillar h3 { margin: 0 0 .35rem; font-size: 1rem; color: var(--accent); }
+  .pillar p { margin: 0; font-size: .92rem; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1rem 0; }
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: .6rem .8rem;
+    font-size: .92rem;
+    text-align: center;
+    flex: 1 1 140px;
+  }
+  .arrow { color: var(--accent); font-weight: bold; }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.5rem; }
+    .arrow { display: none; }
+  }
+  main p, main li, .note { text-align: justify; hyphens: auto; }
+  .scroll { overflow-x: auto; margin: .5rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface); }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Delper (DPR) Token Mechanics</h1>
+  <p class="subtitle">Aligned to the Delper Group Executive Summary (Fresh Edition). Where this page and the executive summary differ, the executive summary governs.</p>
+
+  <h2>Key Figures</h2>
+  <div class="stats">
+    <div class="stat"><div class="value">1.998T</div><div class="label">Total DPR supply (DPR-Vault reserve)</div></div>
+    <div class="stat"><div class="value">$108.00</div><div class="label">Market price, held constant in the model</div></div>
+    <div class="stat"><div class="value">$24.10</div><div class="label">Seed floor and reserve per token released</div></div>
+    <div class="stat"><div class="value">1% / 1% / 2%</div><div class="label">Buy tax / sell tax / roll tax</div></div>
+    <div class="stat"><div class="value">14%</div><div class="label">Cash interest on DPR-backed lending</div></div>
+    <div class="stat"><div class="value">2.09x</div><div class="label">Lowest DSCR, Years 15 to 22 (covenant 1.75x)</div></div>
+  </div>
+
+  <h2>Two Tokens, Two Roles</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <h3>DPR-Pay</h3>
+      <p>The 1:1 commerce settlement rail. It carries 0% internal tax on merchant and B2B payments.</p>
+    </div>
+    <div class="pillar">
+      <h3>DPR-Vault</h3>
+      <p>The 1.998 trillion token supply reserve, priced at $108 in the market and backed by a 99% sovereign T-bill pool. Vault holders receive 9% token appreciation.</p>
+    </div>
+  </div>
+  <p>Entry is by fiat on-ramp into either token, from Year 5 as stated in the executive summary.</p>
+
+  <h2>Price and Counted Supply</h2>
+  <div class="card">
+    <h3>Price Held at $108.00</h3>
+    <p>The model holds the token price at $108.00 and sets the uplift per turn to zero. The price is an input, not an output of market trading, so the model does not show how the price would move.</p>
+  </div>
+  <div class="card">
+    <h3>GDP Ceiling on Counted Supply</h3>
+    <p>Only the tokens the GDP ceiling supports are counted toward market cap. The ceiling is 100% of projected global GDP, about $124T for 2026, growing at an assumed 3% a year. Released tokens above that count are withheld by the group. About 1,148 billion tokens are countable at $108, and the cap binds from about Year 8, when withheld tokens begin to build. Market cap is a valuation and is not used for debt service.</p>
+  </div>
+
+  <h2>Release Rule and Schedule</h2>
+  <div class="card">
+    <h3>Release Only Against Reserve</h3>
+    <p>Tokens are released into circulation only while the liquid pool holds at least $24.10 of reserve for each token released. Restricted funds are excluded from the liquid reserve: unspent bond and equity build money, and the $5.8T contingency. Full release of the 1.998 trillion supply needs a liquid reserve of about $48,152B and is reached in Year 9.</p>
+  </div>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr><th>Year</th><th class="num">Liquid reserve ($B)</th><th class="num">Tokens supportable (B)</th><th class="num">Tokens in circulation (B)</th><th class="num">Share of 1.998T supply</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td class="num">20</td><td class="num">0.9</td><td class="num">0.9</td><td class="num">0.0%</td></tr>
+      <tr><td>2</td><td class="num">1,982</td><td class="num">82.3</td><td class="num">82.3</td><td class="num">4.1%</td></tr>
+      <tr><td>3</td><td class="num">5,313</td><td class="num">220.5</td><td class="num">220.5</td><td class="num">11.0%</td></tr>
+      <tr><td>5</td><td class="num">16,084</td><td class="num">667.4</td><td class="num">667.4</td><td class="num">33.4%</td></tr>
+      <tr><td>7</td><td class="num">32,378</td><td class="num">1,343.5</td><td class="num">1,343.5</td><td class="num">67.2%</td></tr>
+      <tr><td>8</td><td class="num">40,133</td><td class="num">1,665.3</td><td class="num">1,665.3</td><td class="num">83.3%</td></tr>
+      <tr><td>9</td><td class="num">48,153</td><td class="num">1,998.0</td><td class="num">1,998.0</td><td class="num">100.0%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Note: the release schedule starts in Year 1, while the executive summary gives entry from Year 5. See Points to Verify.</p>
+
+  <h2>Taxes and Appreciation</h2>
+  <div class="card">
+    <h3>Transaction Taxes</h3>
+    <p>A 1% tax applies on buy and 1% on sell. A 2% roll tax applies on spend or roll, in Month 11. DPR-Pay carries 0% internal tax on merchant and B2B payments. DPR borrower interest and the DPR tax streams sit outside the Iron Nexus and Make in India pool.</p>
+  </div>
+  <div class="card">
+    <h3>Vault Appreciation</h3>
+    <p>DPR-Vault holders receive 9% token appreciation.</p>
+  </div>
+
+  <h2>Lending on DPR</h2>
+  <div class="card">
+    <h3>Six-Layer Supply-Chain Lending</h3>
+    <p>Supply-chain lending is offered at 14% cash interest across six layers, worth about $18.14T a year across the DPR economy. Because interest is paid in cash, the vault needs no top-ups while the price rises.</p>
+  </div>
+  <div class="card">
+    <h3>Consumer Lending (Make in India)</h3>
+    <p>Consumers borrow against DPR tokens at 86% loan-to-value and pay 14% cash interest. Loans can be spent only on Delper products. Family income is $1,000 a month, and the model reviews balances each year for token top-ups. Lending volume is capped below the level the repository can support.</p>
+  </div>
+  <div class="card">
+    <h3>Vault Lien and Margin Calls</h3>
+    <p>The vault is liened to back consumer overdraft. Vault holders are told their tokens are liened, and their principal protection depends on the loan book and the price. Margin calls apply if loan-to-value rises above a maintenance threshold, which is still to be set.</p>
+  </div>
+
+  <h2>Token Demand Test (80% of GDP)</h2>
+  <p>The scenario tests what DPR would need to carry 80% of global GDP, about $99.2T a year on a $124T base.</p>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr><th>Measure</th><th class="num">At $108.00 market price</th><th class="num">At $24.10 seed floor</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Annual value transacted</td><td class="num">$99.2T</td><td class="num">$99.2T</td></tr>
+      <tr><td>Tokens needed per year</td><td class="num">919 B</td><td class="num">4,116 B</td></tr>
+      <tr><td>Tokens needed per month</td><td class="num">76.5 B</td><td class="num">343 B</td></tr>
+      <tr><td>Share of 1.998T supply per year</td><td class="num">46%</td><td class="num">206%</td></tr>
+      <tr><td>Turnover needed per token per year</td><td class="num">0.77x</td><td class="num">0.80x</td></tr>
+      <tr><td>Delper share of value transacted</td><td class="num">33%</td><td class="num">33%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>At the seed floor the required volume is several times the total supply, so the scenario depends on the market price holding at $108.00. This is a stress test, not a forecast.</p>
+
+  <h2>How DPR Connects to the Programme</h2>
+  <div class="flow">
+    <div class="step">Four initiatives and lending</div>
+    <div class="arrow">→</div>
+    <div class="step">One ledger and one pool</div>
+    <div class="arrow">→</div>
+    <div class="step">Bond debt service (DSCR tested)</div>
+    <div class="arrow">→</div>
+    <div class="step">Debt repaid by Year 37</div>
+  </div>
+  <div class="card">
+    <h3>Pool Basis</h3>
+    <p>The executive summary gives total pool income of $602.1T pre-tax over 37 years, after the 17% single pool tax. The lowest DSCR is 6.67x in Years 8 to 14, 2.09x in Years 15 to 22, 9.17x in Years 23 to 29 and 2.99x in Years 30 to 37, all against a 1.75x covenant. The Years 15 to 22 result depends heavily on the bulk distributor margin.</p>
+  </div>
+  <div class="card">
+    <h3>Excluded Streams</h3>
+    <p>DPR borrower interest and DPR tax streams are excluded from the pool model. DSCR is therefore on operating streams and the consumer lending built on them.</p>
+  </div>
+
+  <h2>Controls</h2>
+  <div class="card">
+    <h3>Treasury and Token Controls</h3>
+    <p>GK Bharta holds sole financial authority, with a 48-hour payment lock and a hardware master kill switch that halts the unit in under 500 ms. Lending uses consent checks, a 86% loan-to-value cap, a 30% affordability threshold, and annual review. A DSCR alert is set at 1.75x.</p>
+  </div>
+  <div class="card">
+    <h3>Ownership</h3>
+    <p>GK Bharta becomes 100% owner of the Delper group from Year 2, after the Year 1 buy-out of investors. The executive summary does not state that token supply is owned by any single party.</p>
+  </div>
+
+  <h2>Points to Verify</h2>
+  <div class="note">
+    These items come from the executive summary's own assumptions and open items. They should be confirmed before the figures are relied on.
+  </div>
+  <ul>
+    <li><strong>Held price:</strong> The $108.00 price is held constant. The model does not derive it from trading, so the demand test and counted market cap depend on it.</li>
+    <li><strong>Release timing:</strong> The release schedule starts in Year 1 but entry is from Year 5. The executive summary does not reconcile these, so confirm which applies.</li>
+    <li><strong>Token securities status:</strong> The executive summary lists DPR token securities status as not determined. The VARA (Dubai) and MAS (Singapore) rules are referenced, and a lending licence is identified but not in the documents.</li>
+    <li><strong>Maintenance threshold:</strong> The vault margin-call threshold is still to be set.</li>
+    <li><strong>Discount rate and growth:</strong> The 12% discount rate and 3% terminal growth used for enterprise value are assumptions to confirm.</li>
+    <li><strong>GDP base and growth:</strong> The $124T 2026 GDP base is an IMF projection from a secondary source. Its 3% growth is an assumption.</li>
+    <li><strong>Bulk margin dependence:</strong> Without the 35% bulk distributor margin, DSCR in Years 15 to 22 falls below the covenant. Sellers must accept the margin for the token economy to be sustained.</li>
+    <li><strong>Consumer affordability:</strong> Repaying the 10-year balance would take about 63% of family income. Principal repayment is essential for the scheme to hold.</li>
+  </ul>
+
+  <h2>Alignment Log</h2>
+  <p>This table records what changed from the earlier version of this page.</p>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr><th>Item</th><th>Earlier page</th><th>Aligned to executive summary</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Price floor</td><td>USD 21.40</td><td>$24.10 seed floor and reserve per token released</td></tr>
+      <tr><td>Transaction tax</td><td>0.5% + 0.5%, or 1% + 1%</td><td>1% buy, 1% sell, 2% roll (Month 11)</td></tr>
+      <tr><td>Backing</td><td>1:1 by USD, EUR or INR</td><td>99% sovereign T-bill pool behind DPR-Vault</td></tr>
+      <tr><td>Price model</td><td>Ecosystem market cap divided by supply</td><td>$108.00 held; counted supply capped by 100% of projected GDP</td></tr>
+      <tr><td>Token release</td><td>Not stated</td><td>Released only against $24.10 liquid reserve per token; full supply in Year 9</td></tr>
+      <tr><td>Token roles</td><td>Single token</td><td>DPR-Pay (settlement) and DPR-Vault (reserve)</td></tr>
+      <tr><td>Lending</td><td>Not stated</td><td>Six-layer supply-chain lending and consumer lending at 14%, 86% LTV</td></tr>
+      <tr><td>Market target</td><td>70% of a $140T market</td><td>Removed. Replaced by the 80%-of-GDP demand test</td></tr>
+      <tr><td>Locked cap</td><td>498B</td><td>Removed. Not in the executive summary</td></tr>
+      <tr><td>Holding limits</td><td>Six months or one month; scaled by cap</td><td>Removed. Not in the executive summary</td></tr>
+      <tr><td>Simulation figures</td><td>$40.00T network, $165.46T surplus, debt cleared in 5 years 5 months</td><td>Replaced by $46.00T Iron Nexus and $49.65T Make in India bonds, repaid by Year 37, with $602.1T pool income</td></tr>
+      <tr><td>Token ownership</td><td>All tokens 100% owned by GK Bharta</td><td>GK Bharta owns 100% of the group from Year 2</td></tr>
+      <tr><td>Security claims</td><td>Idle capital, phantom value and backstop isolation claims</td><td>Removed. Not in the executive summary. Replaced by vault lien and treasury controls</td></tr>
+      <tr><td>EastNets FCIP section</td><td>Included</td><td>Removed. Not part of the DPR design or the executive summary</td></tr>
+      <tr><td>Ledger</td><td>ERC-20 token economy</td><td>Removed. The executive summary names SAP S/4HANA with Hyperledger Fabric as the core ledger, and does not name a token standard</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Other References</h2>
+  <div class="card">
+    <h3>Source Wallet (Not Reviewed)</h3>
+    <p>Address: TU4vEruvZwLLkSfV9bNw12EJTPvNr7Pvaa</p>
+    <p><a href="https://tronscan.org/address/TU4vEruvZwLLkSfV9bNw12EJTPvNr7Pvaa/transactions" target="_blank" rel="noopener noreferrer">View all transactions on Tronscan</a></p>
+    <p>The transaction list has not been reviewed here. Check inflows, outflows and counterparties directly on the explorer before relying on any claim above.</p>
+  </div>
+  <div class="card">
+    <h3>Related Page (Information Only)</h3>
+    <p>A fund and crypto return simulator published under the name GK Bharta, with tax and bank-transfer checklists for USDT transfers. Listed for reference only. Its claims have not been verified, it is not evidence of this token's backing, price or ownership, and it is not financial, legal or tax advice.</p>
+    <p><a href="https://gkbharta44-code.github.io/Usdt-Hedging-/" target="_blank" rel="noopener noreferrer">https://gkbharta44-code.github.io/Usdt-Hedging-/</a></p>
+  </div>
+
+</main>
+</body>
+</html>
